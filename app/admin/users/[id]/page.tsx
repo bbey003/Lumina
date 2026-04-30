@@ -42,7 +42,7 @@ export default function AdminUserDetailPage({ params }: Props) {
 
       <header className="card mb-8">
         <div className="flex items-start gap-6 flex-wrap">
-          <Avatar src={user.avatar_url} name={user.display_name} size={80} />
+          <Avatar src={user.avatar_url} name={user.display_name} size="lg" />
           <div className="flex-1 min-w-[240px]">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-3xl font-bold tracking-tight">{user.display_name}</h1>
