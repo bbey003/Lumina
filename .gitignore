@@ -1,0 +1,36 @@
+# ── Environment & Secrets ──
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# ── Dependencies ──
+node_modules/
+.pnp
+.pnp.js
+
+# ── Build Outputs ──
+.next/
+out/
+build/
+dist/
+
+# ── Cache ──
+.vercel
+.turbo
+*.tsbuildinfo
+next-env.d.ts
+
+# ── OS / Editor ──
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/settings.json
+.idea/
+
+# ── Logs ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

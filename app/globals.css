@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-zinc-100 antialiased;
+    font-feature-settings: "ss01", "cv01";
+    background:
+      radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(75, 0, 130, 0.45), transparent 60%),
+      radial-gradient(ellipse 800px 400px at 80% 20%, rgba(238, 130, 238, 0.12), transparent 60%),
+      radial-gradient(ellipse 800px 400px at 0% 60%, rgba(0, 102, 255, 0.08), transparent 60%),
+      #0A0A0F;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-violet ring-offset-2 ring-offset-ink rounded-md;
+  }
+
+  ::selection {
+    background: rgba(238, 130, 238, 0.3);
+    color: #fff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(238, 130, 238, 0.3);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-white/[0.05] backdrop-blur-2xl border border-white/15;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #fff 0%, #EE82EE 50%, #6699FF 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+  }
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(238, 130, 238, 0.6), rgba(75, 0, 130, 0.4), rgba(0, 102, 255, 0.4));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-medium transition-all
+           bg-gradient-to-br from-violet to-indigo text-white shadow-lg shadow-indigo/30
+           hover:shadow-xl hover:shadow-violet/40 hover:-translate-y-0.5 active:translate-y-0
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-medium transition-all
+           bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition-colors
+           text-zinc-300 hover:text-white hover:bg-white/5;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-medium transition-all
+           bg-red-500/90 text-white hover:bg-red-500 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full rounded-lg bg-white/5 border border-white/10 px-4 py-2.5 text-zinc-100 placeholder:text-zinc-500
+           focus:border-violet/50 focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-violet/30 transition;
+  }
+  .label {
+    @apply block text-sm font-medium text-zinc-300 mb-1.5;
+  }
+  .card {
+    @apply glass rounded-2xl p-6;
+  }
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Scroll reveal animations — engages on viewport entry via IntersectionObserver in client */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black, transparent);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium border;
+  }
+  .badge-success {
+    @apply bg-emerald-500/10 text-emerald-300 border-emerald-500/20;
+  }
+  .badge-warn {
+    @apply bg-yellow-500/10 text-yellow-300 border-yellow-500/20;
+  }
+  .badge-danger {
+    @apply bg-red-500/10 text-red-300 border-red-500/20;
+  }
+  .badge-info {
+    @apply bg-violet/10 text-violet border-violet/20;
+  }
+  .badge-neutral {
+    @apply bg-white/5 text-zinc-300 border-white/10;
+  }
+
+  /* Animated gradient orb decoration */
+  .glow-orb {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
