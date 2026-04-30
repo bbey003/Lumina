@@ -24,7 +24,7 @@ const companyLinks = [
 ];
 
 function SocialIcon({ platform }: { platform: string }) {
-  const icons: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
+  const icons: Record<string, React.ComponentType<{ className?: string }>> = {
     "Twitter/X": Twitter,
     LinkedIn: Linkedin,
   };

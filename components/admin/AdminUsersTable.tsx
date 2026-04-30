@@ -112,7 +112,7 @@ export function AdminUsersTable() {
                 <tr key={u.id} className="hover:bg-white/[0.03]">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <Avatar src={u.avatar_url} name={u.display_name} size={32} />
+                      <Avatar src={u.avatar_url} name={u.display_name} size="sm" />
                       <div className="min-w-0">
                         <div className="font-medium truncate">{u.display_name}</div>
                         <div className="text-xs text-zinc-500 truncate">{u.email}</div>

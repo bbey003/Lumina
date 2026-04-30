@@ -88,7 +88,7 @@ export function AdminSidebar() {
         {user && (
           <div className="p-3 border-t border-white/5">
             <div className="flex items-center gap-3 px-2 py-2">
-              <Avatar src={user.avatar_url} name={user.display_name} size={36} />
+              <Avatar src={user.avatar_url} name={user.display_name} size="sm" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate flex items-center gap-1">
                   {user.display_name}

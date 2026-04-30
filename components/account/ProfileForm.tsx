@@ -46,7 +46,7 @@ export function ProfileForm({ initial }: { initial: PublicUser }) {
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       <div className="flex items-center gap-4">
-        <Avatar src={form.avatar_url || initial.avatar_url} name={form.display_name || initial.display_name} size={80} />
+        <Avatar src={form.avatar_url || initial.avatar_url} name={form.display_name || initial.display_name} size="lg" />
         <div className="text-sm text-zinc-400">
           <p>Your avatar appears across Lumina.</p>
           <p className="text-xs text-zinc-500 mt-1">Paste a URL below or upload via your image host.</p>

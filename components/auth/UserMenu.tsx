@@ -93,7 +93,7 @@ function MenuLink({
   onClick,
 }: {
   href: string;
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  icon: React.ComponentType<{ className?: string }>;
   children: React.ReactNode;
   onClick?: () => void;
 }) {
